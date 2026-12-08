@@ -17,6 +17,7 @@ export default [
             'admin/build',
             'admin/words.js',
             'admin/admin.d.ts',
+            'admin/webcomponents/*.js',
             '**/adapter-config.d.ts',
         ],
     },
@@ -37,6 +38,11 @@ export default [
             // Existing tests have inconsistent formatting; keep lint focused on code errors.
             'prettier/prettier': 'off',
         },
+    },
+
+    {
+        files: ['src-webcomponents/pivot-table.js'],
+        languageOptions: { globals: { document: 'readonly' } },
     },
 
     {

@@ -161,6 +161,30 @@
       {
         "admin": ">=7.6.17"
       }
+    ],
+    "webComponents": [
+      {
+        "manifest": "webcomponents/pivot-table.json",
+        "tag": "iob-openligadb-pivot-table",
+        "name": {
+          "en": "OpenLigaDB pivot table wc",
+          "de": "OpenLigaDB Kreuztabelle wc",
+          "ru": "Сводная таблица OpenLigaDB wc",
+          "pt": "Tabela cruzada OpenLigaDB wc",
+          "nl": "OpenLigaDB kruistabel wc",
+          "fr": "Tableau croisé OpenLigaDB wc",
+          "it": "Tabella incrociata OpenLigaDB wc",
+          "es": "Tabla cruzada OpenLigaDB wc",
+          "pl": "Tabela krzyżowa OpenLigaDB wc",
+          "uk": "Зведена таблиця OpenLigaDB wc",
+          "zh-cn": "OpenLigaDB 交叉表 wc"
+        },
+        "icon": "pivottable.png",
+        "size": {
+          "width": 900,
+          "height": 420
+        }
+      }
     ]
   },
   "native": {

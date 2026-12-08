@@ -209,6 +209,13 @@ when using binding in edit mode, the current match day is always displayed.
 
 This widget displays all matches and results as a pivot table.
 
+For VIS-2, the adapter also provides the **OpenLigaDB pivot table** Web Component.
+Select the league's `allmatches` and `currgameday` states in its settings.
+It offers the same sorting, icon size, short name, logo, and highlight options.
+The table has the `oldb-tt` class in both widgets. Both use the same CSS selectors
+for highlighted team names. Build the Web Component with `npm run build:webcomponents`.
+In Aura, set **Click on component** to **Component** for this widget so its table can be scrolled.
+
 | CSS Class | Affects which element                 | Example |
 | --------- | ------------------------------------- | ------- |
 | favorite  | Team names selected via **highlight** |         |
@@ -232,7 +239,7 @@ vfb[cssvfb];bayern[cssbayern]
 ```
 
 Then define this in the vis CSS tab. Note the CSS class names found
-within the angle brackets of the filter.
+within the angle brackets of the filter. The same rules work for VIS-1 and the Web Component:
 
 ```css
 .oldb-tt .cssvfb {

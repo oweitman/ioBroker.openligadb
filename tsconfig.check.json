@@ -3,5 +3,5 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {},
   "include": ["**/*.js", "**/*.d.ts"],
-  "exclude": ["**/build", "node_modules/", "widgets/", "docs/coverage/"]
+  "exclude": ["**/build", "node_modules/", "widgets/", "docs/coverage/", "admin/webcomponents/", "src-webcomponents/"]
 }
