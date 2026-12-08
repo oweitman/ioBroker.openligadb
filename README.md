@@ -223,6 +223,26 @@ This widget displays all matches and results as a pivot table.
 }
 ```
 
+##### Example: Team Name Selected via Highlight individual format
+
+In the `highlight` field, you can specify various team filters and custom CSS class names.
+
+```text
+vfb[cssvfb];bayern[cssbayern]
+```
+
+Then define this in the vis CSS tab. Note the CSS class names found
+within the angle brackets of the filter.
+
+```css
+.oldb-tt .cssvfb {
+    color: red;
+}
+.oldb-tt .cssbayern {
+    color: yellow;
+}
+```
+
 #### Attribute Pivot Table
 
 | Attribute          | Group   | Description                                                                                                                                                                                                                                                                                                                                                    |
@@ -455,6 +475,7 @@ sendTo(
   Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
+
 ### 1.9.5 (2026-11-16)
 
 - remove 27.x from test matrix
@@ -562,7 +583,6 @@ sendTo(
 - update package and io-broker files
 - fix problems with vis2
 - remove vis as a
-
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

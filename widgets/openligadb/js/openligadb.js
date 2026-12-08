@@ -190,7 +190,7 @@ vis.binds['openligadb'] = {
                         preparedhighlight.map(el => el.filter).join(';'),
                     )
                 ) {
-                    team1name = `<b class="favorite ${vis.binds['openligadb'].getCSSClass(team1name, preparedhighlight)}">${team1name}</b>`;
+                    team1name = `<b class="favorite ${vis.binds['openligadb'].getCSSClass(team1.teamName, preparedhighlight)}">${team1name}</b>`;
                 }
                 text += '        <tr>';
                 text += '            <td class="oldb-center oldb-rank">';
@@ -1286,7 +1286,7 @@ vis.binds['openligadb'] = {
         }, false);
     },
     getCSSClass: function (value, highlights) {
-        return highlights.find(cur => value.toLowerCase().indexOf(cur.filter.toLowerCase()) >= 0).class;
+        return highlights.find(cur => value.toLowerCase().indexOf(cur.filter.toLowerCase()) >= 0)?.class;
     },
     getDateFromJSON: function (datestring) {
         const aDate = datestring.split('T')[0].split('-');

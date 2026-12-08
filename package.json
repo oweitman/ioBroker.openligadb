@@ -50,7 +50,7 @@
     "admin{,/!(src)/**}/*.{html,css,png,svg,jpg,js}",
     "lib/",
     "widgets/**/!(tsconfig|tsconfig.*|eslint.config.mjs|prettier.config.mjs).json",
-    "widgets/**/*.{html,css,png,svg,jpg,js}",
+    "widgets/**/*.{html,css,png,svg,jpg,js,map}",
     "www/",
     "io-package.json",
     "LICENSE",

@@ -32,7 +32,7 @@
   var version;
   var init_package = __esm({
     "../package.json"() {
-      version = "1.9.3";
+      version = "1.9.5";
     }
   });
 
@@ -188,7 +188,7 @@
                 team1.teamName,
                 preparedhighlight.map((el) => el.filter).join(";")
               )) {
-                team1name = `<b class="favorite ${vis.binds["openligadb"].getCSSClass(team1name, preparedhighlight)}">${team1name}</b>`;
+                team1name = `<b class="favorite ${vis.binds["openligadb"].getCSSClass(team1.teamName, preparedhighlight)}">${team1name}</b>`;
               }
               text += "        <tr>";
               text += '            <td class="oldb-center oldb-rank">';
@@ -1141,7 +1141,8 @@
           }, false);
         },
         getCSSClass: function(value, highlights) {
-          return highlights.find((cur) => value.toLowerCase().indexOf(cur.filter.toLowerCase()) >= 0).class;
+          var _a;
+          return (_a = highlights.find((cur) => value.toLowerCase().indexOf(cur.filter.toLowerCase()) >= 0)) == null ? void 0 : _a.class;
         },
         getDateFromJSON: function(datestring) {
           const aDate = datestring.split("T")[0].split("-");
