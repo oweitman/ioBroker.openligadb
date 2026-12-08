@@ -1,23 +1,36 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { build } from 'esbuild';
 import { checkManifest, syncWebComponentEntries } from '@iobroker/web-components';
-import { manifest } from './manifest.mjs';
+import { pivotTableManifest } from './pivot-table-manifest.mjs';
+import { gameDayManifest } from './gameday-manifest.mjs';
 
-const error = checkManifest(manifest);
-if (error) {
-    throw new Error(error);
-}
 await mkdir('admin/webcomponents', { recursive: true });
-await build({
-    entryPoints: ['src-webcomponents/pivot-table.js'],
-    outfile: 'admin/webcomponents/pivot-table.js',
-    bundle: true,
-    format: 'esm',
-    target: 'es2022',
-});
-await writeFile('admin/webcomponents/pivot-table.json', `${JSON.stringify(manifest, null, 2)}\n`);
+for (const [component, file] of [
+    [pivotTableManifest, 'pivot-table'],
+    [gameDayManifest, 'gameday'],
+]) {
+    const error = checkManifest(component);
+    if (error) {
+        throw new Error(`${file}: ${error}`);
+    }
+    await build({
+        entryPoints: [`src-webcomponents/${file}.js`],
+        outfile: `admin/webcomponents/${file}.js`,
+        bundle: true,
+        format: 'esm',
+        target: 'es2022',
+    });
+    await writeFile(`admin/webcomponents/${file}.json`, `${JSON.stringify(component, null, 2)}\n`);
+}
 const ioPackage = JSON.parse(await readFile('io-package.json', 'utf8'));
 ioPackage.common.webComponents = ioPackage.common.webComponents || ['webcomponents/pivot-table.json'];
+if (
+    !ioPackage.common.webComponents.some(
+        entry => (typeof entry === 'string' ? entry : entry.manifest) === 'webcomponents/gameday.json',
+    )
+) {
+    ioPackage.common.webComponents.push('webcomponents/gameday.json');
+}
 const synced = await syncWebComponentEntries(ioPackage.common.webComponents, file => readFile(`admin/${file}`, 'utf8'));
 if (synced.problems.length) {
     throw new Error(synced.problems.map(problem => problem.message).join('\n'));

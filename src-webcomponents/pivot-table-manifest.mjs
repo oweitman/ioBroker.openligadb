@@ -1,11 +1,14 @@
+// @ts-check
 import { readFileSync } from 'node:fs';
 
 const translations = JSON.parse(
     readFileSync(new URL('../widgets/openligadb/myi18n/translations.json', import.meta.url), 'utf8'),
 );
+/** @param {string} key Translation key */
 const label = key => translations[key] || { en: key, de: key };
 
-export const manifest = {
+/** @satisfies {import('@iobroker/web-components').WebComponentManifest} */
+export const pivotTableManifest = {
     $schema: 'https://raw.githubusercontent.com/ioBroker/web-components/main/schemas/manifest.json',
     manifestVersion: 1,
     tag: 'iob-openligadb-pivot-table',
@@ -37,7 +40,11 @@ export const manifest = {
     },
     icon: 'pivottable.png',
     module: 'pivot-table.js',
-    size: { width: 900, height: 420, autoHeight: true },
+    size: {
+        height: 590,
+        width: 948,
+        noResize: false,
+    },
     settings: {
         type: 'panel',
         items: {

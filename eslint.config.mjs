@@ -41,7 +41,7 @@ export default [
     },
 
     {
-        files: ['src-webcomponents/pivot-table.js'],
+        files: ['src-webcomponents/*.js'],
         languageOptions: { globals: { document: 'readonly' } },
     },
 

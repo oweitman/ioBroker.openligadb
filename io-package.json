@@ -181,8 +181,32 @@
         },
         "icon": "pivottable.png",
         "size": {
-          "width": 900,
-          "height": 420
+          "width": 948,
+          "height": 590,
+          "noResize": false
+        }
+      },
+      {
+        "manifest": "webcomponents/gameday.json",
+        "tag": "iob-openligadb-gameday",
+        "name": {
+          "en": "OpenLigaDB gameday wc",
+          "de": "OpenLigaDB Spieltag wc",
+          "ru": "Игровой день OpenLigaDB wc",
+          "pt": "Rodada OpenLigaDB wc",
+          "nl": "OpenLigaDB speelronde wc",
+          "fr": "Journée OpenLigaDB wc",
+          "it": "Giornata OpenLigaDB wc",
+          "es": "Jornada OpenLigaDB wc",
+          "pl": "Kolejka OpenLigaDB wc",
+          "uk": "Ігровий день OpenLigaDB wc",
+          "zh-cn": "OpenLigaDB 比赛日 wc"
+        },
+        "icon": "gameday.png",
+        "size": {
+          "width": 455,
+          "height": 442,
+          "noResize": false
         }
       }
     ]

@@ -31,9 +31,9 @@
   "icon": "pivottable.png",
   "module": "pivot-table.js",
   "size": {
-    "width": 900,
-    "height": 420,
-    "autoHeight": true
+    "height": 590,
+    "width": 948,
+    "noResize": false
   },
   "settings": {
     "type": "panel",

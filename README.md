@@ -66,6 +66,14 @@ This is the classic table view. The table contains several columns.
 
 ![Widget Gameday](/widgets/openligadb/img/gameday.png)
 
+For VIS-2 and Aura, the adapter also provides the **OpenLigaDB gameday wc** Web Component.
+Select the league's `allmatches` and `currgameday` states. Leave **Gameday** empty for the
+current matchday, enter a positive number for a fixed matchday, or a negative number relative
+to the current one. **Number of match days** controls how many consecutive matchdays appear.
+The table renders in Light DOM with the `oldb-tt`, `favorite`, `todaygame`, and
+`todaygameheader` classes, so the CSS examples below apply to both widgets.
+In Aura, set **Click on component** to **Component** to allow scrolling.
+
 This widget displays the matchday. Depending on the settings,
 it can always show the current matchday, the matchday relative to the
 current matchday, or a specific matchday.

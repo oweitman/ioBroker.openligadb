@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "maxNodeModuleJsDepth": 0,
+    "checkJs": true,
+    "noImplicitAny": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["pivot-table-manifest.mjs", "gameday-manifest.mjs"],
+  "exclude": ["../node_modules"]
+}

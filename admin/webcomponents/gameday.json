@@ -1,0 +1,216 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ioBroker/web-components/main/schemas/manifest.json",
+  "manifestVersion": 1,
+  "tag": "iob-openligadb-gameday",
+  "name": {
+    "en": "OpenLigaDB gameday wc",
+    "de": "OpenLigaDB Spieltag wc",
+    "ru": "Игровой день OpenLigaDB wc",
+    "pt": "Rodada OpenLigaDB wc",
+    "nl": "OpenLigaDB speelronde wc",
+    "fr": "Journée OpenLigaDB wc",
+    "it": "Giornata OpenLigaDB wc",
+    "es": "Jornada OpenLigaDB wc",
+    "pl": "Kolejka OpenLigaDB wc",
+    "uk": "Ігровий день OpenLigaDB wc",
+    "zh-cn": "OpenLigaDB 比赛日 wc"
+  },
+  "description": {
+    "en": "Matches and results for one or more gamedays",
+    "de": "Spiele und Ergebnisse eines oder mehrerer Spieltage",
+    "ru": "Матчи и результаты одного или нескольких игровых дней",
+    "pt": "Jogos e resultados de uma ou mais rodadas",
+    "nl": "Wedstrijden en uitslagen van een of meer speelronden",
+    "fr": "Matchs et résultats d’une ou plusieurs journées",
+    "it": "Partite e risultati di una o più giornate",
+    "es": "Partidos y resultados de una o varias jornadas",
+    "pl": "Mecze i wyniki jednej lub kilku kolejek",
+    "uk": "Матчі та результати одного або кількох ігрових днів",
+    "zh-cn": "一个或多个比赛日的赛程与结果"
+  },
+  "icon": "gameday.png",
+  "module": "gameday.js",
+  "size": {
+    "height": 442,
+    "width": 455,
+    "noResize": false
+  },
+  "settings": {
+    "type": "panel",
+    "items": {
+      "allMatches": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        }
+      },
+      "currentGameDay": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        }
+      },
+      "maxIcon": {
+        "type": "number",
+        "label": {
+          "en": "Icon size",
+          "de": "Größe des Symbols",
+          "ru": "Размер значка",
+          "pt": "Tamanho do ícone",
+          "nl": "Pictogramgrootte",
+          "fr": "Taille de l'icône",
+          "it": "Dimensione dell'icona",
+          "es": "Tamaño del icono",
+          "pl": "Rozmiar ikony",
+          "uk": "Розмір іконки",
+          "zh-cn": "Icon size"
+        },
+        "default": 25,
+        "min": 0,
+        "max": 200
+      },
+      "onlyLogo": {
+        "type": "checkbox",
+        "label": {
+          "en": "only Logo",
+          "de": "nur Logo",
+          "ru": "только логотип",
+          "pt": "apenas logótipo",
+          "nl": "alleen logo",
+          "fr": "uniquement le logo",
+          "it": "solo Logo",
+          "es": "sólo Logotipo",
+          "pl": "tylko logo",
+          "uk": "тільки Логотип",
+          "zh-cn": "only Logo"
+        },
+        "default": false
+      },
+      "shortName": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false
+      },
+      "showWeekday": {
+        "type": "checkbox",
+        "label": {
+          "en": "Display weekday",
+          "de": "Wochentag anzeigen",
+          "ru": "Отображение дня недели",
+          "pt": "Exibir dia da semana",
+          "nl": "Weekdag weergeven",
+          "fr": "Afficher le jour de la semaine",
+          "it": "Visualizza il giorno della settimana",
+          "es": "Mostrar día de la semana",
+          "pl": "Wyświetlanie dnia tygodnia",
+          "uk": "Відображати день тижня",
+          "zh-cn": "Display weekday"
+        },
+        "default": false
+      },
+      "highlight": {
+        "type": "text",
+        "label": {
+          "en": "Highlight",
+          "de": "Highlight",
+          "ru": "Выделите",
+          "pt": "Destaque",
+          "nl": "Markeer",
+          "fr": "Mise en évidence",
+          "it": "In evidenza",
+          "es": "Destaque",
+          "pl": "Podświetlenie",
+          "uk": "Підкреслити",
+          "zh-cn": "Highlight"
+        },
+        "default": ""
+      },
+      "showGameDay": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000
+      },
+      "showGameDayCount": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "default": 1,
+        "min": 1,
+        "max": 100
+      },
+      "showGoals": {
+        "type": "checkbox",
+        "label": {
+          "en": "Show goal scorers",
+          "de": "Torschützen anzeigen",
+          "ru": "Показывать авторов голов",
+          "pt": "Mostrar autores dos gols",
+          "nl": "Doelpuntenmakers tonen",
+          "fr": "Afficher les buteurs",
+          "it": "Mostra marcatori",
+          "es": "Mostrar goleadores",
+          "pl": "Pokaż strzelców goli",
+          "uk": "Показувати авторів голів",
+          "zh-cn": "显示进球球员"
+        },
+        "default": false
+      }
+    }
+  }
+}
