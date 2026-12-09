@@ -163,6 +163,15 @@ from one or more leagues. By selecting the number of leagues to display,
 a separate configuration group is shown for each league,
 where the following settings can be configured.
 
+For VIS-2 and Aura, the adapter also provides the **OpenLigaDB games of favorite clubs** Web Component.
+Choose the number of leagues (up to 20), then select `allmatches` and `currgameday` and enter a team filter for each league.
+The filter is required: without it, no matches from that league are shown. Separate multiple team names with semicolons;
+append a CSS class in brackets to style matching names, for example `Bayern[cssbayern];VfB[cssvfb]`.
+The component uses a light DOM table with class `oldb-tt`, so page CSS such as `.oldb-tt .cssbayern { color: yellow; }` applies.
+The optional **Matchday** field stays empty by default and then follows `currgameday`. A negative value selects a day relative to it.
+An empty **Number of matchdays** field shows all remaining matchdays. The component has no preset size; in Aura, set
+**Click on component** to **Component** if the table needs scrolling.
+
 If the match is today, the respective match (todaygame)
 will be tagged with CSS classes.
 

@@ -11,6 +11,6 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["pivot-table-manifest.mjs", "gameday-manifest.mjs"],
+  "include": ["pivot-table-manifest.mjs", "gameday-manifest.mjs", "favorite-games-manifest.mjs"],
   "exclude": ["../node_modules"]
 }

@@ -208,6 +208,29 @@
           "height": 442,
           "noResize": false
         }
+      },
+      {
+        "manifest": "webcomponents/favorite-games.json",
+        "tag": "iob-openligadb-favorite-games",
+        "name": {
+          "en": "OpenLigaDB games of favorite clubs",
+          "de": "OpenLigaDB Spiele der Lieblingsvereine",
+          "ru": "Матчи любимых клубов OpenLigaDB",
+          "pt": "Jogos dos clubes favoritos OpenLigaDB",
+          "nl": "Wedstrijden van favoriete clubs OpenLigaDB",
+          "fr": "Matchs des clubs favoris OpenLigaDB",
+          "it": "Partite dei club preferiti OpenLigaDB",
+          "es": "Partidos de clubes favoritos OpenLigaDB",
+          "pl": "Mecze ulubionych klubów OpenLigaDB",
+          "uk": "Матчі улюблених клубів OpenLigaDB",
+          "zh-cn": "OpenLigaDB 收藏俱乐部比赛"
+        },
+        "icon": "favorite-games.png",
+        "size": {
+          "width": 608,
+          "height": 200,
+          "noResize": false
+        }
       }
     ]
   },

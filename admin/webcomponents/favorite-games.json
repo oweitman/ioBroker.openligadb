@@ -1,0 +1,3009 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ioBroker/web-components/main/schemas/manifest.json",
+  "manifestVersion": 1,
+  "tag": "iob-openligadb-favorite-games",
+  "name": {
+    "en": "OpenLigaDB games of favorite clubs",
+    "de": "OpenLigaDB Spiele der Lieblingsvereine",
+    "ru": "Матчи любимых клубов OpenLigaDB",
+    "pt": "Jogos dos clubes favoritos OpenLigaDB",
+    "nl": "Wedstrijden van favoriete clubs OpenLigaDB",
+    "fr": "Matchs des clubs favoris OpenLigaDB",
+    "it": "Partite dei club preferiti OpenLigaDB",
+    "es": "Partidos de clubes favoritos OpenLigaDB",
+    "pl": "Mecze ulubionych klubów OpenLigaDB",
+    "uk": "Матчі улюблених клубів OpenLigaDB",
+    "zh-cn": "OpenLigaDB 收藏俱乐部比赛"
+  },
+  "description": {
+    "en": "Upcoming matches of favorite clubs from up to 20 leagues",
+    "de": "Anstehende Spiele der Lieblingsvereine aus bis zu 20 Ligen",
+    "ru": "Предстоящие матчи любимых клубов из 20 лиг",
+    "pt": "Próximos jogos dos clubes favoritos de até 20 ligas",
+    "nl": "Komende wedstrijden van favoriete clubs uit maximaal 20 competities",
+    "fr": "Prochains matchs des clubs favoris de 20 ligues au maximum",
+    "it": "Prossime partite dei club preferiti di massimo 20 campionati",
+    "es": "Próximos partidos de clubes favoritos de hasta 20 ligas",
+    "pl": "Nadchodzące mecze ulubionych klubów z maksymalnie 20 lig",
+    "uk": "Майбутні матчі улюблених клубів із 20 ліг",
+    "zh-cn": "最多 20 个联赛中收藏俱乐部的未来比赛"
+  },
+  "icon": "favorite-games.png",
+  "module": "favorite-games.js",
+  "size": {
+    "width": 608,
+    "height": 200,
+    "noResize": false
+  },
+  "settings": {
+    "type": "panel",
+    "items": {
+      "leagueCount": {
+        "type": "number",
+        "label": {
+          "en": "Groups",
+          "de": "Gruppen",
+          "ru": "Группы",
+          "pt": "Grupos",
+          "nl": "Groepen",
+          "fr": "Groupes",
+          "it": "Gruppi",
+          "es": "Grupos",
+          "pl": "Grupy",
+          "uk": "Групи",
+          "zh-cn": "Groups"
+        },
+        "default": 1,
+        "min": 1,
+        "max": 20
+      },
+      "maxIcon": {
+        "type": "number",
+        "label": {
+          "en": "Icon size",
+          "de": "Größe des Symbols",
+          "ru": "Размер значка",
+          "pt": "Tamanho do ícone",
+          "nl": "Pictogramgrootte",
+          "fr": "Taille de l'icône",
+          "it": "Dimensione dell'icona",
+          "es": "Tamaño del icono",
+          "pl": "Rozmiar ikony",
+          "uk": "Розмір іконки",
+          "zh-cn": "Icon size"
+        },
+        "default": 25,
+        "min": 0,
+        "max": 200
+      },
+      "showResult": {
+        "type": "checkbox",
+        "label": {
+          "en": "Display result",
+          "de": "Ergebnis anzeigen",
+          "ru": "Результат отображения",
+          "pt": "Exibir resultado",
+          "nl": "Resultaat weergeven",
+          "fr": "Afficher le résultat",
+          "it": "Visualizzazione del risultato",
+          "es": "Mostrar resultado",
+          "pl": "Wyświetlany wynik",
+          "uk": "Відобразити результат",
+          "zh-cn": "Display result"
+        },
+        "default": false
+      },
+      "onlyLogo": {
+        "type": "checkbox",
+        "label": {
+          "en": "only Logo",
+          "de": "nur Logo",
+          "ru": "только логотип",
+          "pt": "apenas logótipo",
+          "nl": "alleen logo",
+          "fr": "uniquement le logo",
+          "it": "solo Logo",
+          "es": "sólo Logotipo",
+          "pl": "tylko logo",
+          "uk": "тільки Логотип",
+          "zh-cn": "only Logo"
+        },
+        "default": false
+      },
+      "showAbbreviation": {
+        "type": "checkbox",
+        "label": {
+          "en": "Display abbreviation",
+          "de": "Abkürzungen anzeigen",
+          "ru": "Отображение аббревиатуры",
+          "pt": "Exibir abreviatura",
+          "nl": "Afkorting weergeven",
+          "fr": "Afficher l'abréviation",
+          "it": "Abbreviazione del display",
+          "es": "Mostrar abreviatura",
+          "pl": "Wyświetlany skrót",
+          "uk": "Відображати абревіатуру",
+          "zh-cn": "Display abbreviation"
+        },
+        "default": false
+      },
+      "showWeekday": {
+        "type": "checkbox",
+        "label": {
+          "en": "Display weekday",
+          "de": "Wochentag anzeigen",
+          "ru": "Отображение дня недели",
+          "pt": "Exibir dia da semana",
+          "nl": "Weekdag weergeven",
+          "fr": "Afficher le jour de la semaine",
+          "it": "Visualizza il giorno della settimana",
+          "es": "Mostrar día de la semana",
+          "pl": "Wyświetlanie dnia tygodnia",
+          "uk": "Відображати день тижня",
+          "zh-cn": "Display weekday"
+        },
+        "default": false
+      },
+      "league1": {
+        "type": "header",
+        "text": {
+          "en": "Group 1",
+          "de": "Gruppe 1",
+          "ru": "Группа 1",
+          "pt": "Grupo 1",
+          "nl": "Groep 1",
+          "fr": "Groupe 1",
+          "it": "Gruppo 1",
+          "es": "Grupo 1",
+          "pl": "Grupa 1",
+          "uk": "Група 1",
+          "zh-cn": "Group 1"
+        },
+        "hidden": "data.leagueCount < 1"
+      },
+      "allMatches1": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 1"
+      },
+      "currentGameDay1": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 1"
+      },
+      "showGameDay1": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 1"
+      },
+      "showGameDayCount1": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 1"
+      },
+      "shortName1": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 1"
+      },
+      "abbreviation1": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 1"
+      },
+      "filter1": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 1"
+      },
+      "league2": {
+        "type": "header",
+        "text": {
+          "en": "Group 2",
+          "de": "Gruppe 2",
+          "ru": "Группа 2",
+          "pt": "Grupo 2",
+          "nl": "Groep 2",
+          "fr": "Groupe 2",
+          "it": "Gruppo 2",
+          "es": "Grupo 2",
+          "pl": "Grupa 2",
+          "uk": "Група 2",
+          "zh-cn": "Group 2"
+        },
+        "hidden": "data.leagueCount < 2"
+      },
+      "allMatches2": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 2"
+      },
+      "currentGameDay2": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 2"
+      },
+      "showGameDay2": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 2"
+      },
+      "showGameDayCount2": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 2"
+      },
+      "shortName2": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 2"
+      },
+      "abbreviation2": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 2"
+      },
+      "filter2": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 2"
+      },
+      "league3": {
+        "type": "header",
+        "text": {
+          "en": "Group 3",
+          "de": "Gruppe 3",
+          "ru": "Группа 3",
+          "pt": "Grupo 3",
+          "nl": "Groep 3",
+          "fr": "Groupe 3",
+          "it": "Gruppo 3",
+          "es": "Grupo 3",
+          "pl": "Grupa 3",
+          "uk": "Група 3",
+          "zh-cn": "Group 3"
+        },
+        "hidden": "data.leagueCount < 3"
+      },
+      "allMatches3": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 3"
+      },
+      "currentGameDay3": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 3"
+      },
+      "showGameDay3": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 3"
+      },
+      "showGameDayCount3": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 3"
+      },
+      "shortName3": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 3"
+      },
+      "abbreviation3": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 3"
+      },
+      "filter3": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 3"
+      },
+      "league4": {
+        "type": "header",
+        "text": {
+          "en": "Group 4",
+          "de": "Gruppe 4",
+          "ru": "Группа 4",
+          "pt": "Grupo 4",
+          "nl": "Groep 4",
+          "fr": "Groupe 4",
+          "it": "Gruppo 4",
+          "es": "Grupo 4",
+          "pl": "Grupa 4",
+          "uk": "Група 4",
+          "zh-cn": "Group 4"
+        },
+        "hidden": "data.leagueCount < 4"
+      },
+      "allMatches4": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 4"
+      },
+      "currentGameDay4": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 4"
+      },
+      "showGameDay4": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 4"
+      },
+      "showGameDayCount4": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 4"
+      },
+      "shortName4": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 4"
+      },
+      "abbreviation4": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 4"
+      },
+      "filter4": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 4"
+      },
+      "league5": {
+        "type": "header",
+        "text": {
+          "en": "Group 5",
+          "de": "Gruppe 5",
+          "ru": "Группа 5",
+          "pt": "Grupo 5",
+          "nl": "Groep 5",
+          "fr": "Groupe 5",
+          "it": "Gruppo 5",
+          "es": "Grupo 5",
+          "pl": "Grupa 5",
+          "uk": "Група 5",
+          "zh-cn": "Group 5"
+        },
+        "hidden": "data.leagueCount < 5"
+      },
+      "allMatches5": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 5"
+      },
+      "currentGameDay5": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 5"
+      },
+      "showGameDay5": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 5"
+      },
+      "showGameDayCount5": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 5"
+      },
+      "shortName5": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 5"
+      },
+      "abbreviation5": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 5"
+      },
+      "filter5": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 5"
+      },
+      "league6": {
+        "type": "header",
+        "text": {
+          "en": "Group 6",
+          "de": "Gruppe 6",
+          "ru": "Группа 6",
+          "pt": "Grupo 6",
+          "nl": "Groep 6",
+          "fr": "Groupe 6",
+          "it": "Gruppo 6",
+          "es": "Grupo 6",
+          "pl": "Grupa 6",
+          "uk": "Група 6",
+          "zh-cn": "Group 6"
+        },
+        "hidden": "data.leagueCount < 6"
+      },
+      "allMatches6": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 6"
+      },
+      "currentGameDay6": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 6"
+      },
+      "showGameDay6": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 6"
+      },
+      "showGameDayCount6": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 6"
+      },
+      "shortName6": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 6"
+      },
+      "abbreviation6": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 6"
+      },
+      "filter6": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 6"
+      },
+      "league7": {
+        "type": "header",
+        "text": {
+          "en": "Group 7",
+          "de": "Gruppe 7",
+          "ru": "Группа 7",
+          "pt": "Grupo 7",
+          "nl": "Groep 7",
+          "fr": "Groupe 7",
+          "it": "Gruppo 7",
+          "es": "Grupo 7",
+          "pl": "Grupa 7",
+          "uk": "Група 7",
+          "zh-cn": "Group 7"
+        },
+        "hidden": "data.leagueCount < 7"
+      },
+      "allMatches7": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 7"
+      },
+      "currentGameDay7": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 7"
+      },
+      "showGameDay7": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 7"
+      },
+      "showGameDayCount7": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 7"
+      },
+      "shortName7": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 7"
+      },
+      "abbreviation7": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 7"
+      },
+      "filter7": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 7"
+      },
+      "league8": {
+        "type": "header",
+        "text": {
+          "en": "Group 8",
+          "de": "Gruppe 8",
+          "ru": "Группа 8",
+          "pt": "Grupo 8",
+          "nl": "Groep 8",
+          "fr": "Groupe 8",
+          "it": "Gruppo 8",
+          "es": "Grupo 8",
+          "pl": "Grupa 8",
+          "uk": "Група 8",
+          "zh-cn": "Group 8"
+        },
+        "hidden": "data.leagueCount < 8"
+      },
+      "allMatches8": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 8"
+      },
+      "currentGameDay8": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 8"
+      },
+      "showGameDay8": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 8"
+      },
+      "showGameDayCount8": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 8"
+      },
+      "shortName8": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 8"
+      },
+      "abbreviation8": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 8"
+      },
+      "filter8": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 8"
+      },
+      "league9": {
+        "type": "header",
+        "text": {
+          "en": "Group 9",
+          "de": "Gruppe 9",
+          "ru": "Группа 9",
+          "pt": "Grupo 9",
+          "nl": "Groep 9",
+          "fr": "Groupe 9",
+          "it": "Gruppo 9",
+          "es": "Grupo 9",
+          "pl": "Grupa 9",
+          "uk": "Група 9",
+          "zh-cn": "Group 9"
+        },
+        "hidden": "data.leagueCount < 9"
+      },
+      "allMatches9": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 9"
+      },
+      "currentGameDay9": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 9"
+      },
+      "showGameDay9": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 9"
+      },
+      "showGameDayCount9": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 9"
+      },
+      "shortName9": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 9"
+      },
+      "abbreviation9": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 9"
+      },
+      "filter9": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 9"
+      },
+      "league10": {
+        "type": "header",
+        "text": {
+          "en": "Group 10",
+          "de": "Gruppe 10",
+          "ru": "Группа 10",
+          "pt": "Grupo 10",
+          "nl": "Groep 10",
+          "fr": "Groupe 10",
+          "it": "Gruppo 10",
+          "es": "Grupo 10",
+          "pl": "Grupa 10",
+          "uk": "Група 10",
+          "zh-cn": "Group 10"
+        },
+        "hidden": "data.leagueCount < 10"
+      },
+      "allMatches10": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 10"
+      },
+      "currentGameDay10": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 10"
+      },
+      "showGameDay10": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 10"
+      },
+      "showGameDayCount10": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 10"
+      },
+      "shortName10": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 10"
+      },
+      "abbreviation10": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 10"
+      },
+      "filter10": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 10"
+      },
+      "league11": {
+        "type": "header",
+        "text": {
+          "en": "Group 11",
+          "de": "Gruppe 11",
+          "ru": "Группа 11",
+          "pt": "Grupo 11",
+          "nl": "Groep 11",
+          "fr": "Groupe 11",
+          "it": "Gruppo 11",
+          "es": "Grupo 11",
+          "pl": "Grupa 11",
+          "uk": "Група 11",
+          "zh-cn": "Group 11"
+        },
+        "hidden": "data.leagueCount < 11"
+      },
+      "allMatches11": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 11"
+      },
+      "currentGameDay11": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 11"
+      },
+      "showGameDay11": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 11"
+      },
+      "showGameDayCount11": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 11"
+      },
+      "shortName11": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 11"
+      },
+      "abbreviation11": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 11"
+      },
+      "filter11": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 11"
+      },
+      "league12": {
+        "type": "header",
+        "text": {
+          "en": "Group 12",
+          "de": "Gruppe 12",
+          "ru": "Группа 12",
+          "pt": "Grupo 12",
+          "nl": "Groep 12",
+          "fr": "Groupe 12",
+          "it": "Gruppo 12",
+          "es": "Grupo 12",
+          "pl": "Grupa 12",
+          "uk": "Група 12",
+          "zh-cn": "Group 12"
+        },
+        "hidden": "data.leagueCount < 12"
+      },
+      "allMatches12": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 12"
+      },
+      "currentGameDay12": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 12"
+      },
+      "showGameDay12": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 12"
+      },
+      "showGameDayCount12": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 12"
+      },
+      "shortName12": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 12"
+      },
+      "abbreviation12": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 12"
+      },
+      "filter12": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 12"
+      },
+      "league13": {
+        "type": "header",
+        "text": {
+          "en": "Group 13",
+          "de": "Gruppe 13",
+          "ru": "Группа 13",
+          "pt": "Grupo 13",
+          "nl": "Groep 13",
+          "fr": "Groupe 13",
+          "it": "Gruppo 13",
+          "es": "Grupo 13",
+          "pl": "Grupa 13",
+          "uk": "Група 13",
+          "zh-cn": "Group 13"
+        },
+        "hidden": "data.leagueCount < 13"
+      },
+      "allMatches13": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 13"
+      },
+      "currentGameDay13": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 13"
+      },
+      "showGameDay13": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 13"
+      },
+      "showGameDayCount13": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 13"
+      },
+      "shortName13": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 13"
+      },
+      "abbreviation13": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 13"
+      },
+      "filter13": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 13"
+      },
+      "league14": {
+        "type": "header",
+        "text": {
+          "en": "Group 14",
+          "de": "Gruppe 14",
+          "ru": "Группа 14",
+          "pt": "Grupo 14",
+          "nl": "Groep 14",
+          "fr": "Groupe 14",
+          "it": "Gruppo 14",
+          "es": "Grupo 14",
+          "pl": "Grupa 14",
+          "uk": "Група 14",
+          "zh-cn": "Group 14"
+        },
+        "hidden": "data.leagueCount < 14"
+      },
+      "allMatches14": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 14"
+      },
+      "currentGameDay14": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 14"
+      },
+      "showGameDay14": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 14"
+      },
+      "showGameDayCount14": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 14"
+      },
+      "shortName14": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 14"
+      },
+      "abbreviation14": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 14"
+      },
+      "filter14": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 14"
+      },
+      "league15": {
+        "type": "header",
+        "text": {
+          "en": "Group 15",
+          "de": "Gruppe 15",
+          "ru": "Группа 15",
+          "pt": "Grupo 15",
+          "nl": "Groep 15",
+          "fr": "Groupe 15",
+          "it": "Gruppo 15",
+          "es": "Grupo 15",
+          "pl": "Grupa 15",
+          "uk": "Група 15",
+          "zh-cn": "Group 15"
+        },
+        "hidden": "data.leagueCount < 15"
+      },
+      "allMatches15": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 15"
+      },
+      "currentGameDay15": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 15"
+      },
+      "showGameDay15": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 15"
+      },
+      "showGameDayCount15": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 15"
+      },
+      "shortName15": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 15"
+      },
+      "abbreviation15": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 15"
+      },
+      "filter15": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 15"
+      },
+      "league16": {
+        "type": "header",
+        "text": {
+          "en": "Group 16",
+          "de": "Gruppe 16",
+          "ru": "Группа 16",
+          "pt": "Grupo 16",
+          "nl": "Groep 16",
+          "fr": "Groupe 16",
+          "it": "Gruppo 16",
+          "es": "Grupo 16",
+          "pl": "Grupa 16",
+          "uk": "Група 16",
+          "zh-cn": "Group 16"
+        },
+        "hidden": "data.leagueCount < 16"
+      },
+      "allMatches16": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 16"
+      },
+      "currentGameDay16": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 16"
+      },
+      "showGameDay16": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 16"
+      },
+      "showGameDayCount16": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 16"
+      },
+      "shortName16": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 16"
+      },
+      "abbreviation16": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 16"
+      },
+      "filter16": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 16"
+      },
+      "league17": {
+        "type": "header",
+        "text": {
+          "en": "Group 17",
+          "de": "Gruppe 17",
+          "ru": "Группа 17",
+          "pt": "Grupo 17",
+          "nl": "Groep 17",
+          "fr": "Groupe 17",
+          "it": "Gruppo 17",
+          "es": "Grupo 17",
+          "pl": "Grupa 17",
+          "uk": "Група 17",
+          "zh-cn": "Group 17"
+        },
+        "hidden": "data.leagueCount < 17"
+      },
+      "allMatches17": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 17"
+      },
+      "currentGameDay17": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 17"
+      },
+      "showGameDay17": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 17"
+      },
+      "showGameDayCount17": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 17"
+      },
+      "shortName17": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 17"
+      },
+      "abbreviation17": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 17"
+      },
+      "filter17": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 17"
+      },
+      "league18": {
+        "type": "header",
+        "text": {
+          "en": "Group 18",
+          "de": "Gruppe 18",
+          "ru": "Группа 18",
+          "pt": "Grupo 18",
+          "nl": "Groep 18",
+          "fr": "Groupe 18",
+          "it": "Gruppo 18",
+          "es": "Grupo 18",
+          "pl": "Grupa 18",
+          "uk": "Група 18",
+          "zh-cn": "Group 18"
+        },
+        "hidden": "data.leagueCount < 18"
+      },
+      "allMatches18": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 18"
+      },
+      "currentGameDay18": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 18"
+      },
+      "showGameDay18": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 18"
+      },
+      "showGameDayCount18": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 18"
+      },
+      "shortName18": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 18"
+      },
+      "abbreviation18": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 18"
+      },
+      "filter18": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 18"
+      },
+      "league19": {
+        "type": "header",
+        "text": {
+          "en": "Group 19",
+          "de": "Gruppe 19",
+          "ru": "Группа 19",
+          "pt": "Grupo 19",
+          "nl": "Groep 19",
+          "fr": "Groupe 19",
+          "it": "Gruppo 19",
+          "es": "Grupo 19",
+          "pl": "Grupa 19",
+          "uk": "Група 19",
+          "zh-cn": "Group 19"
+        },
+        "hidden": "data.leagueCount < 19"
+      },
+      "allMatches19": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 19"
+      },
+      "currentGameDay19": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 19"
+      },
+      "showGameDay19": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 19"
+      },
+      "showGameDayCount19": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 19"
+      },
+      "shortName19": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 19"
+      },
+      "abbreviation19": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 19"
+      },
+      "filter19": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 19"
+      },
+      "league20": {
+        "type": "header",
+        "text": {
+          "en": "Group 20",
+          "de": "Gruppe 20",
+          "ru": "Группа 20",
+          "pt": "Grupo 20",
+          "nl": "Groep 20",
+          "fr": "Groupe 20",
+          "it": "Gruppo 20",
+          "es": "Grupo 20",
+          "pl": "Grupa 20",
+          "uk": "Група 20",
+          "zh-cn": "Group 20"
+        },
+        "hidden": "data.leagueCount < 20"
+      },
+      "allMatches20": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        },
+        "hidden": "data.leagueCount < 20"
+      },
+      "currentGameDay20": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        },
+        "hidden": "data.leagueCount < 20"
+      },
+      "showGameDay20": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": -100,
+        "max": 1000,
+        "hidden": "data.leagueCount < 20"
+      },
+      "showGameDayCount20": {
+        "type": "number",
+        "label": {
+          "en": "Number of match days",
+          "de": "Anzahl der Spieltage",
+          "ru": "Количество игровых дней",
+          "pt": "Número de dias de jogo",
+          "nl": "Aantal wedstrijddagen",
+          "fr": "Nombre de jours de match",
+          "it": "Numero di giorni di partita",
+          "es": "Número de días de partido",
+          "pl": "Liczba dni meczowych",
+          "uk": "Кількість ігрових днів",
+          "zh-cn": "Number of match days"
+        },
+        "min": 0,
+        "max": 9999,
+        "hidden": "data.leagueCount < 20"
+      },
+      "shortName20": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false,
+        "hidden": "data.leagueCount < 20"
+      },
+      "abbreviation20": {
+        "type": "text",
+        "label": {
+          "en": "Abbreviation",
+          "de": "Abkürzung",
+          "ru": "Аббревиатура",
+          "pt": "Abreviatura",
+          "nl": "Afkorting",
+          "fr": "Abréviation",
+          "it": "Abbreviazione",
+          "es": "Abreviatura",
+          "pl": "Skrót",
+          "uk": "Абревіатура",
+          "zh-cn": "Abbreviation"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 20"
+      },
+      "filter20": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": "",
+        "hidden": "data.leagueCount < 20"
+      }
+    }
+  }
+}
