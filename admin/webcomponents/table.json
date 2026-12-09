@@ -3,17 +3,17 @@
   "manifestVersion": 1,
   "tag": "iob-openligadb-table",
   "name": {
-    "en": "OpenLigaDB table wc",
-    "de": "OpenLigaDB Tabelle wc",
-    "ru": "Таблица OpenLigaDB wc",
-    "pt": "Tabela OpenLigaDB wc",
-    "nl": "OpenLigaDB ranglijst wc",
-    "fr": "Classement OpenLigaDB wc",
-    "it": "Classifica OpenLigaDB wc",
-    "es": "Tabla OpenLigaDB wc",
-    "pl": "Tabela OpenLigaDB wc",
-    "uk": "Таблиця OpenLigaDB wc",
-    "zh-cn": "OpenLigaDB 积分榜 wc"
+    "en": "OLiDB Table v4 wc",
+    "de": "OLiDB Table v4 wc",
+    "ru": "OLiDB Table v4 wc",
+    "pt": "OLiDB Table v4 wc",
+    "nl": "OLiDB Table v4 wc",
+    "fr": "OLiDB Table v4 wc",
+    "it": "OLiDB Table v4 wc",
+    "es": "OLiDB Table v4 wc",
+    "pl": "OLiDB Table v4 wc",
+    "uk": "OLiDB Table v4 wc",
+    "zh-cn": "OLiDB Table v4 wc"
   },
   "description": {
     "en": "League standings with home, away and season-half views",

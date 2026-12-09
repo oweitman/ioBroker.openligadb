@@ -3,17 +3,17 @@
   "manifestVersion": 1,
   "tag": "iob-openligadb-goalgetters",
   "name": {
-    "en": "OpenLigaDB goalgetters wc",
-    "de": "OpenLigaDB Torschützen wc",
-    "ru": "Бомбардиры OpenLigaDB wc",
-    "pt": "Artilheiros OpenLigaDB wc",
-    "nl": "OpenLigaDB topscorers wc",
-    "fr": "Buteurs OpenLigaDB wc",
-    "it": "Marcatori OpenLigaDB wc",
-    "es": "Goleadores OpenLigaDB wc",
-    "pl": "Strzelcy OpenLigaDB wc",
-    "uk": "Бомбардири OpenLigaDB wc",
-    "zh-cn": "OpenLigaDB 射手榜 wc"
+    "en": "OLiDB Goalgetters v2 wc",
+    "de": "OLiDB Goalgetters v2 wc",
+    "ru": "OLiDB Goalgetters v2 wc",
+    "pt": "OLiDB Goalgetters v2 wc",
+    "nl": "OLiDB Goalgetters v2 wc",
+    "fr": "OLiDB Goalgetters v2 wc",
+    "it": "OLiDB Goalgetters v2 wc",
+    "es": "OLiDB Goalgetters v2 wc",
+    "pl": "OLiDB Goalgetters v2 wc",
+    "uk": "OLiDB Goalgetters v2 wc",
+    "zh-cn": "OLiDB Goalgetters v2 wc"
   },
   "description": {
     "en": "Top scorers of a league or season",

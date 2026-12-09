@@ -1644,7 +1644,7 @@ var TableElement = class extends IobWebComponent {
     const body = table.createTBody();
     for (const team of teams) {
       const name = settings.shortName ? team.shortName : team.name;
-      if (filtered.length && !isMatch(name, filtered)) {
+      if (filtered.length && !isMatch(team.name, filtered) && !isMatch(team.shortName, filtered)) {
         continue;
       }
       const row = body.insertRow();

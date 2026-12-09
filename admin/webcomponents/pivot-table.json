@@ -3,17 +3,17 @@
   "manifestVersion": 1,
   "tag": "iob-openligadb-pivot-table",
   "name": {
-    "en": "OpenLigaDB pivot table wc",
-    "de": "OpenLigaDB Kreuztabelle wc",
-    "ru": "Сводная таблица OpenLigaDB wc",
-    "pt": "Tabela cruzada OpenLigaDB wc",
-    "nl": "OpenLigaDB kruistabel wc",
-    "fr": "Tableau croisé OpenLigaDB wc",
-    "it": "Tabella incrociata OpenLigaDB wc",
-    "es": "Tabla cruzada OpenLigaDB wc",
-    "pl": "Tabela krzyżowa OpenLigaDB wc",
-    "uk": "Зведена таблиця OpenLigaDB wc",
-    "zh-cn": "OpenLigaDB 交叉表 wc"
+    "en": "OLiDB PivotTable v2 wc",
+    "de": "OLiDB PivotTable v2 wc",
+    "ru": "OLiDB PivotTable v2 wc",
+    "pt": "OLiDB PivotTable v2 wc",
+    "nl": "OLiDB PivotTable v2 wc",
+    "fr": "OLiDB PivotTable v2 wc",
+    "it": "OLiDB PivotTable v2 wc",
+    "es": "OLiDB PivotTable v2 wc",
+    "pl": "OLiDB PivotTable v2 wc",
+    "uk": "OLiDB PivotTable v2 wc",
+    "zh-cn": "OLiDB PivotTable v2 wc"
   },
   "description": {
     "en": "Match results of all teams in a league",
