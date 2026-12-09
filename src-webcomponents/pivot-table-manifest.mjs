@@ -42,7 +42,7 @@ export const pivotTableManifest = {
     module: 'pivot-table.js',
     size: {
         height: 590,
-        width: 948,
+        width: 979,
         noResize: false,
     },
     settings: {

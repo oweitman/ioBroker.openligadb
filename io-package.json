@@ -181,7 +181,7 @@
         },
         "icon": "pivottable.png",
         "size": {
-          "width": 948,
+          "width": 979,
           "height": 590,
           "noResize": false
         }
@@ -204,7 +204,7 @@
         },
         "icon": "gameday.png",
         "size": {
-          "width": 455,
+          "width": 486,
           "height": 442,
           "noResize": false
         }
@@ -250,7 +250,7 @@
         },
         "icon": "table.png",
         "size": {
-          "width": 489,
+          "width": 520,
           "height": 590,
           "noResize": false
         }

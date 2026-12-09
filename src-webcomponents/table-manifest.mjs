@@ -97,7 +97,7 @@ export const tableManifest = {
     icon: 'table.png',
     module: 'table.js',
     size: {
-        width: 489,
+        width: 520,
         height: 590,
         noResize: false,
     },

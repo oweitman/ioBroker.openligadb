@@ -42,7 +42,7 @@ export const gameDayManifest = {
     module: 'gameday.js',
     size: {
         height: 442,
-        width: 455,
+        width: 486,
         noResize: false,
     },
     settings: {
