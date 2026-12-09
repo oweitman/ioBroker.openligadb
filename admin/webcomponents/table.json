@@ -1,0 +1,420 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ioBroker/web-components/main/schemas/manifest.json",
+  "manifestVersion": 1,
+  "tag": "iob-openligadb-table",
+  "name": {
+    "en": "OpenLigaDB table",
+    "de": "OpenLigaDB Tabelle",
+    "ru": "Таблица OpenLigaDB",
+    "pt": "Tabela OpenLigaDB",
+    "nl": "OpenLigaDB ranglijst",
+    "fr": "Classement OpenLigaDB",
+    "it": "Classifica OpenLigaDB",
+    "es": "Tabla OpenLigaDB",
+    "pl": "Tabela OpenLigaDB",
+    "uk": "Таблиця OpenLigaDB",
+    "zh-cn": "OpenLigaDB 积分榜"
+  },
+  "description": {
+    "en": "League standings with home, away and season-half views",
+    "de": "Ligatabelle mit Heim-, Auswärts- und Halbserienansicht",
+    "ru": "Турнирная таблица с домашними, гостевыми и половинными результатами",
+    "pt": "Classificação com jogos em casa, fora e por metade da temporada",
+    "nl": "Ranglijst met thuis-, uit- en halve-seizoensweergave",
+    "fr": "Classement avec vues domicile, extérieur et demi-saison",
+    "it": "Classifica con viste casa, trasferta e metà stagione",
+    "es": "Clasificación con vistas local, visitante y media temporada",
+    "pl": "Tabela z widokiem meczów domowych, wyjazdowych i połówek sezonu",
+    "uk": "Турнірна таблиця з домашніми, виїзними та півсезонними результатами",
+    "zh-cn": "包含主场、客场和半赛季视图的联赛积分榜"
+  },
+  "icon": "table.png",
+  "module": "table.js",
+  "size": {
+    "width": 489,
+    "height": 590,
+    "noResize": false
+  },
+  "settings": {
+    "type": "panel",
+    "items": {
+      "allMatches": {
+        "type": "objectId",
+        "label": {
+          "en": "ID allmatches",
+          "de": "ID allmatches",
+          "ru": "ID allmatches",
+          "pt": "ID allmatches",
+          "nl": "ID alle overeenkomsten",
+          "fr": "ID allmatches",
+          "it": "ID allmatches",
+          "es": "ID allmatches",
+          "pl": "ID allmatches",
+          "uk": "Ідентифікатор збігається",
+          "zh-cn": "ID allmatches"
+        }
+      },
+      "currentGameDay": {
+        "type": "objectId",
+        "label": {
+          "en": "ID currgameday",
+          "de": "ID currgameday",
+          "ru": "ID currgameday",
+          "pt": "ID currgameday",
+          "nl": "ID huidige dag",
+          "fr": "ID jour courant",
+          "it": "ID currgameday",
+          "es": "ID currgameday",
+          "pl": "ID currgameday",
+          "uk": "ID currgameday",
+          "zh-cn": "ID currgameday"
+        }
+      },
+      "mode": {
+        "type": "select",
+        "label": {
+          "en": "Mode",
+          "de": "Modus",
+          "ru": "Режим",
+          "pt": "Modo",
+          "nl": "Modus",
+          "fr": "Mode",
+          "it": "Modalità",
+          "es": "Modo",
+          "pl": "Tryb",
+          "uk": "Режим",
+          "zh-cn": "Mode"
+        },
+        "default": "1total",
+        "options": [
+          {
+            "value": "1total",
+            "label": {
+              "en": "Total",
+              "de": "Gesamt",
+              "ru": "Общая",
+              "pt": "Geral",
+              "nl": "Totaal",
+              "fr": "Général",
+              "it": "Totale",
+              "es": "General",
+              "pl": "Ogółem",
+              "uk": "Загальна",
+              "zh-cn": "总计"
+            }
+          },
+          {
+            "value": "2home",
+            "label": {
+              "en": "Home",
+              "de": "Heim",
+              "ru": "Дома",
+              "pt": "Em casa",
+              "nl": "Thuis",
+              "fr": "Domicile",
+              "it": "Casa",
+              "es": "Local",
+              "pl": "U siebie",
+              "uk": "Вдома",
+              "zh-cn": "主场"
+            }
+          },
+          {
+            "value": "3away",
+            "label": {
+              "en": "Away",
+              "de": "Auswärts",
+              "ru": "В гостях",
+              "pt": "Fora",
+              "nl": "Uit",
+              "fr": "Extérieur",
+              "it": "Trasferta",
+              "es": "Visitante",
+              "pl": "Na wyjeździe",
+              "uk": "На виїзді",
+              "zh-cn": "客场"
+            }
+          },
+          {
+            "value": "4round1",
+            "label": {
+              "en": "First half",
+              "de": "Hinrunde",
+              "ru": "Первая половина",
+              "pt": "Primeira metade",
+              "nl": "Eerste helft",
+              "fr": "Première moitié",
+              "it": "Prima metà",
+              "es": "Primera mitad",
+              "pl": "Pierwsza połowa",
+              "uk": "Перша половина",
+              "zh-cn": "前半赛季"
+            }
+          },
+          {
+            "value": "5round2",
+            "label": {
+              "en": "Second half",
+              "de": "Rückrunde",
+              "ru": "Вторая половина",
+              "pt": "Segunda metade",
+              "nl": "Tweede helft",
+              "fr": "Seconde moitié",
+              "it": "Seconda metà",
+              "es": "Segunda mitad",
+              "pl": "Druga połowa",
+              "uk": "Друга половина",
+              "zh-cn": "后半赛季"
+            }
+          }
+        ]
+      },
+      "modeBinding": {
+        "type": "objectId",
+        "label": {
+          "en": "Mode (Binding)",
+          "de": "Modus (Bindung)",
+          "ru": "Режим (привязка)",
+          "pt": "Modo (Vinculação)",
+          "nl": "Modus (Binding)",
+          "fr": "Mode (liant)",
+          "it": "Modalità (vincolante)",
+          "es": "Modo (encuadernación)",
+          "pl": "Tryb (wiązanie)",
+          "uk": "Режим (прив'язка)",
+          "zh-cn": "Mode (Binding)"
+        }
+      },
+      "maxIcon": {
+        "type": "number",
+        "label": {
+          "en": "Icon size",
+          "de": "Größe des Symbols",
+          "ru": "Размер значка",
+          "pt": "Tamanho do ícone",
+          "nl": "Pictogramgrootte",
+          "fr": "Taille de l'icône",
+          "it": "Dimensione dell'icona",
+          "es": "Tamaño del icono",
+          "pl": "Rozmiar ikony",
+          "uk": "Розмір іконки",
+          "zh-cn": "Icon size"
+        },
+        "default": 25,
+        "min": 0,
+        "max": 200
+      },
+      "onlyLogo": {
+        "type": "checkbox",
+        "label": {
+          "en": "only Logo",
+          "de": "nur Logo",
+          "ru": "только логотип",
+          "pt": "apenas logótipo",
+          "nl": "alleen logo",
+          "fr": "uniquement le logo",
+          "it": "solo Logo",
+          "es": "sólo Logotipo",
+          "pl": "tylko logo",
+          "uk": "тільки Логотип",
+          "zh-cn": "only Logo"
+        },
+        "default": false
+      },
+      "shortName": {
+        "type": "checkbox",
+        "label": {
+          "en": "Short name",
+          "de": "Kurzer Name",
+          "ru": "Краткое название",
+          "pt": "Nome abreviado",
+          "nl": "Korte naam",
+          "fr": "Nom court",
+          "it": "Nome breve",
+          "es": "Nombre corto",
+          "pl": "Nazwa skrócona",
+          "uk": "Коротка назва",
+          "zh-cn": "Short name"
+        },
+        "default": false
+      },
+      "showTrend": {
+        "type": "checkbox",
+        "label": {
+          "en": "Show trend",
+          "de": "Trend anzeigen",
+          "ru": "Показать тенденцию",
+          "pt": "Mostrar tendência",
+          "nl": "Toon trend",
+          "fr": "Afficher la tendance",
+          "it": "Mostra la tendenza",
+          "es": "Mostrar tendencia",
+          "pl": "Pokaż trend",
+          "uk": "Показати тенденцію",
+          "zh-cn": "Show trend"
+        },
+        "default": false
+      },
+      "highlight": {
+        "type": "text",
+        "label": {
+          "en": "Highlight",
+          "de": "Highlight",
+          "ru": "Выделите",
+          "pt": "Destaque",
+          "nl": "Markeer",
+          "fr": "Mise en évidence",
+          "it": "In evidenza",
+          "es": "Destaque",
+          "pl": "Podświetlenie",
+          "uk": "Підкреслити",
+          "zh-cn": "Highlight"
+        },
+        "default": ""
+      },
+      "filter": {
+        "type": "text",
+        "label": {
+          "en": "Filter",
+          "de": "Filter",
+          "ru": "Фильтр",
+          "pt": "Filtro",
+          "nl": "Filter",
+          "fr": "Filtre",
+          "it": "Filtro",
+          "es": "Filtro",
+          "pl": "Filtr",
+          "uk": "Фільтр",
+          "zh-cn": "Filter"
+        },
+        "default": ""
+      },
+      "iconUp": {
+        "type": "text",
+        "label": {
+          "en": "Image: rising trend",
+          "de": "Bild Trend steigend",
+          "ru": "Изображение: растущий тренд",
+          "pt": "Imagem: tendência de alta",
+          "nl": "Afbeelding: stijgende trend",
+          "fr": "Image : tendance à la hausse",
+          "it": "Immagine: tendenza in aumento",
+          "es": "Imagen: tendencia ascendente",
+          "pl": "Obraz: trend wzrostowy",
+          "uk": "Зображення: висхідний тренд",
+          "zh-cn": "图片：上升趋势"
+        },
+        "help": {
+          "en": "HTTP(S) URL, data URI, raw Base64 image, SVG markup, or path relative to iobroker-data/files (for example vis.0/main/icon.svg).",
+          "de": "HTTP(S)-URL, Data-URI, Base64-Bild, SVG-Code oder Pfad relativ zu iobroker-data/files (z. B. vis.0/main/icon.svg).",
+          "ru": "HTTP(S)-URL, Data URI, изображение Base64, код SVG или путь относительно iobroker-data/files.",
+          "pt": "URL HTTP(S), URI de dados, imagem Base64, código SVG ou caminho relativo a iobroker-data/files.",
+          "nl": "HTTP(S)-URL, data-URI, Base64-afbeelding, SVG-code of pad relatief aan iobroker-data/files.",
+          "fr": "URL HTTP(S), URI de données, image Base64, code SVG ou chemin relatif à iobroker-data/files.",
+          "it": "URL HTTP(S), URI dati, immagine Base64, codice SVG o percorso relativo a iobroker-data/files.",
+          "es": "URL HTTP(S), URI de datos, imagen Base64, código SVG o ruta relativa a iobroker-data/files.",
+          "pl": "URL HTTP(S), identyfikator URI danych, obraz Base64, kod SVG lub ścieżka względem iobroker-data/files.",
+          "uk": "HTTP(S)-URL, URI даних, зображення Base64, код SVG або шлях відносно iobroker-data/files.",
+          "zh-cn": "HTTP(S) 链接、数据 URI、Base64 图片、SVG 代码或相对于 iobroker-data/files 的路径。"
+        },
+        "minRows": 3
+      },
+      "iconDown": {
+        "type": "text",
+        "label": {
+          "en": "Image: falling trend",
+          "de": "Bild Trend fallend",
+          "ru": "Изображение: падающий тренд",
+          "pt": "Imagem: tendência de baixa",
+          "nl": "Afbeelding: dalende trend",
+          "fr": "Image : tendance à la baisse",
+          "it": "Immagine: tendenza in calo",
+          "es": "Imagen: tendencia descendente",
+          "pl": "Obraz: trend spadkowy",
+          "uk": "Зображення: низхідний тренд",
+          "zh-cn": "图片：下降趋势"
+        },
+        "help": {
+          "en": "HTTP(S) URL, data URI, raw Base64 image, SVG markup, or path relative to iobroker-data/files (for example vis.0/main/icon.svg).",
+          "de": "HTTP(S)-URL, Data-URI, Base64-Bild, SVG-Code oder Pfad relativ zu iobroker-data/files (z. B. vis.0/main/icon.svg).",
+          "ru": "HTTP(S)-URL, Data URI, изображение Base64, код SVG или путь относительно iobroker-data/files.",
+          "pt": "URL HTTP(S), URI de dados, imagem Base64, código SVG ou caminho relativo a iobroker-data/files.",
+          "nl": "HTTP(S)-URL, data-URI, Base64-afbeelding, SVG-code of pad relatief aan iobroker-data/files.",
+          "fr": "URL HTTP(S), URI de données, image Base64, code SVG ou chemin relatif à iobroker-data/files.",
+          "it": "URL HTTP(S), URI dati, immagine Base64, codice SVG o percorso relativo a iobroker-data/files.",
+          "es": "URL HTTP(S), URI de datos, imagen Base64, código SVG o ruta relativa a iobroker-data/files.",
+          "pl": "URL HTTP(S), identyfikator URI danych, obraz Base64, kod SVG lub ścieżka względem iobroker-data/files.",
+          "uk": "HTTP(S)-URL, URI даних, зображення Base64, код SVG або шлях відносно iobroker-data/files.",
+          "zh-cn": "HTTP(S) 链接、数据 URI、Base64 图片、SVG 代码或相对于 iobroker-data/files 的路径。"
+        },
+        "minRows": 3
+      },
+      "iconStable": {
+        "type": "text",
+        "label": {
+          "en": "Image: unchanged trend",
+          "de": "Bild Trend gleich",
+          "ru": "Изображение: тренд без изменений",
+          "pt": "Imagem: tendência estável",
+          "nl": "Afbeelding: gelijkblijvende trend",
+          "fr": "Image : tendance stable",
+          "it": "Immagine: tendenza stabile",
+          "es": "Imagen: tendencia estable",
+          "pl": "Obraz: trend bez zmian",
+          "uk": "Зображення: незмінний тренд",
+          "zh-cn": "图片：趋势不变"
+        },
+        "help": {
+          "en": "HTTP(S) URL, data URI, raw Base64 image, SVG markup, or path relative to iobroker-data/files (for example vis.0/main/icon.svg).",
+          "de": "HTTP(S)-URL, Data-URI, Base64-Bild, SVG-Code oder Pfad relativ zu iobroker-data/files (z. B. vis.0/main/icon.svg).",
+          "ru": "HTTP(S)-URL, Data URI, изображение Base64, код SVG или путь относительно iobroker-data/files.",
+          "pt": "URL HTTP(S), URI de dados, imagem Base64, código SVG ou caminho relativo a iobroker-data/files.",
+          "nl": "HTTP(S)-URL, data-URI, Base64-afbeelding, SVG-code of pad relatief aan iobroker-data/files.",
+          "fr": "URL HTTP(S), URI de données, image Base64, code SVG ou chemin relatif à iobroker-data/files.",
+          "it": "URL HTTP(S), URI dati, immagine Base64, codice SVG o percorso relativo a iobroker-data/files.",
+          "es": "URL HTTP(S), URI de datos, imagen Base64, código SVG o ruta relativa a iobroker-data/files.",
+          "pl": "URL HTTP(S), identyfikator URI danych, obraz Base64, kod SVG lub ścieżka względem iobroker-data/files.",
+          "uk": "HTTP(S)-URL, URI даних, зображення Base64, код SVG або шлях відносно iobroker-data/files.",
+          "zh-cn": "HTTP(S) 链接、数据 URI、Base64 图片、SVG 代码或相对于 iobroker-data/files 的路径。"
+        },
+        "minRows": 3
+      },
+      "showGameDay": {
+        "type": "number",
+        "label": {
+          "en": "Gameday",
+          "de": "Spieltag",
+          "ru": "Gameday",
+          "pt": "Dia de jogo",
+          "nl": "Gameday",
+          "fr": "Jour de match",
+          "it": "Giornata di gioco",
+          "es": "Gameday",
+          "pl": "Gameday",
+          "uk": "Gameday",
+          "zh-cn": "Gameday"
+        },
+        "min": 1,
+        "max": 1000
+      },
+      "lastGameCount": {
+        "type": "number",
+        "label": {
+          "en": "Last matchday",
+          "de": "Letzter Spieltag",
+          "ru": "Последний матч",
+          "pt": "Última jornada",
+          "nl": "Laatste wedstrijddag",
+          "fr": "Dernière journée",
+          "it": "Ultimo giorno di gara",
+          "es": "Última jornada",
+          "pl": "Ostatni dzień meczowy",
+          "uk": "Останній тур",
+          "zh-cn": "Last matchday"
+        },
+        "min": 1,
+        "max": 1000
+      }
+    }
+  }
+}

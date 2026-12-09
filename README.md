@@ -37,6 +37,17 @@ Actually there are 5 widgets available. Please enter openligadb in the widget fi
 
 This is the classic table view. The table contains several columns.
 
+For VIS-2 and Aura, the adapter also provides the **OpenLigaDB table** Web Component.
+Select the league's `allmatches` and `currgameday` states. Leave **Matchday** empty to follow
+`currgameday`; **Last matchdays** limits how far back results are counted. **Mode binding**
+selects a state whose value can switch between `1total`, `2home`, `3away`, `4round1`, and
+`5round2`. A valid state value takes precedence over **Mode**. If neither value is valid,
+the component uses `1total`. The three trend image fields accept an HTTP(S) URL,
+a `data:image/...` URI, raw Base64 image data, SVG markup, or a path relative to
+`iobroker-data/files`, such as `vis.0/main/trend-up.svg`. If left empty, the bundled
+trend icons are used. The component has no preset size and
+uses a Light DOM table with class `oldb-tt`, so page CSS can style its rows and columns.
+
 - MP = Number of games played
 - W = Wins
 - D = Draw

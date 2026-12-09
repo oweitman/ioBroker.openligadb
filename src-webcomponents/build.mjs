@@ -4,12 +4,14 @@ import { checkManifest, syncWebComponentEntries } from '@iobroker/web-components
 import { pivotTableManifest } from './pivot-table-manifest.mjs';
 import { gameDayManifest } from './gameday-manifest.mjs';
 import { favoriteGamesManifest } from './favorite-games-manifest.mjs';
+import { tableManifest } from './table-manifest.mjs';
 
 await mkdir('admin/webcomponents', { recursive: true });
 for (const [component, file] of [
     [pivotTableManifest, 'pivot-table'],
     [gameDayManifest, 'gameday'],
     [favoriteGamesManifest, 'favorite-games'],
+    [tableManifest, 'table'],
 ]) {
     const error = checkManifest(component);
     if (error) {
@@ -26,7 +28,7 @@ for (const [component, file] of [
 }
 const ioPackage = JSON.parse(await readFile('io-package.json', 'utf8'));
 ioPackage.common.webComponents = ioPackage.common.webComponents || ['webcomponents/pivot-table.json'];
-for (const file of ['gameday', 'favorite-games']) {
+for (const file of ['gameday', 'favorite-games', 'table']) {
     if (
         !ioPackage.common.webComponents.some(
             entry => (typeof entry === 'string' ? entry : entry.manifest) === `webcomponents/${file}.json`,

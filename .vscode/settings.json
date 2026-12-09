@@ -4,7 +4,7 @@
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "json.schemas": [
     {
-      "fileMatch": ["admin/webcomponents/pivot-table.json", "admin/webcomponents/gameday.json", "admin/webcomponents/favorite-games.json"],
+      "fileMatch": ["admin/webcomponents/pivot-table.json", "admin/webcomponents/gameday.json", "admin/webcomponents/favorite-games.json", "admin/webcomponents/table.json"],
       "url": "https://raw.githubusercontent.com/ioBroker/web-components/main/schemas/manifest.json"
     },
     {

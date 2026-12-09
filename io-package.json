@@ -231,6 +231,29 @@
           "height": 200,
           "noResize": false
         }
+      },
+      {
+        "manifest": "webcomponents/table.json",
+        "tag": "iob-openligadb-table",
+        "name": {
+          "en": "OpenLigaDB table",
+          "de": "OpenLigaDB Tabelle",
+          "ru": "Таблица OpenLigaDB",
+          "pt": "Tabela OpenLigaDB",
+          "nl": "OpenLigaDB ranglijst",
+          "fr": "Classement OpenLigaDB",
+          "it": "Classifica OpenLigaDB",
+          "es": "Tabla OpenLigaDB",
+          "pl": "Tabela OpenLigaDB",
+          "uk": "Таблиця OpenLigaDB",
+          "zh-cn": "OpenLigaDB 积分榜"
+        },
+        "icon": "table.png",
+        "size": {
+          "width": 489,
+          "height": 590,
+          "noResize": false
+        }
       }
     ]
   },
