@@ -294,6 +294,12 @@ within the angle brackets of the filter. The same rules work for VIS-1 and the W
 
 This widget displays all the top scorers.
 
+For VIS-2 and Aura, the adapter also provides the **OpenLigaDB goalgetters** Web Component.
+Select the league's `goalgetters` state. You can sort by goals or name, limit the number
+of rows, highlight names, or show highlighted players only. Multiple highlight terms are
+separated by semicolons; append a CSS class in brackets to style matching names, for example
+`Müller[scorer];Meier`. The Light DOM table has both `oldb-gg` and `oldb-tt` classes and no preset size.
+
 #### Attribute Goal getters
 
 | Attribute     | Group   | Description                                                                                                                                                                                                                                                         |

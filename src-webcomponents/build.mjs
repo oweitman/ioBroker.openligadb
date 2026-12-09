@@ -5,6 +5,7 @@ import { pivotTableManifest } from './pivot-table-manifest.mjs';
 import { gameDayManifest } from './gameday-manifest.mjs';
 import { favoriteGamesManifest } from './favorite-games-manifest.mjs';
 import { tableManifest } from './table-manifest.mjs';
+import { goalgettersManifest } from './goalgetters-manifest.mjs';
 
 await mkdir('admin/webcomponents', { recursive: true });
 for (const [component, file] of [
@@ -12,6 +13,7 @@ for (const [component, file] of [
     [gameDayManifest, 'gameday'],
     [favoriteGamesManifest, 'favorite-games'],
     [tableManifest, 'table'],
+    [goalgettersManifest, 'goalgetters'],
 ]) {
     const error = checkManifest(component);
     if (error) {
@@ -28,7 +30,7 @@ for (const [component, file] of [
 }
 const ioPackage = JSON.parse(await readFile('io-package.json', 'utf8'));
 ioPackage.common.webComponents = ioPackage.common.webComponents || ['webcomponents/pivot-table.json'];
-for (const file of ['gameday', 'favorite-games', 'table']) {
+for (const file of ['gameday', 'favorite-games', 'table', 'goalgetters']) {
     if (
         !ioPackage.common.webComponents.some(
             entry => (typeof entry === 'string' ? entry : entry.manifest) === `webcomponents/${file}.json`,

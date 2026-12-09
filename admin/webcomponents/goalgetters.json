@@ -1,0 +1,157 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ioBroker/web-components/main/schemas/manifest.json",
+  "manifestVersion": 1,
+  "tag": "iob-openligadb-goalgetters",
+  "name": {
+    "en": "OpenLigaDB goalgetters",
+    "de": "OpenLigaDB Torschützen",
+    "ru": "Бомбардиры OpenLigaDB",
+    "pt": "Artilheiros OpenLigaDB",
+    "nl": "OpenLigaDB topscorers",
+    "fr": "Buteurs OpenLigaDB",
+    "it": "Marcatori OpenLigaDB",
+    "es": "Goleadores OpenLigaDB",
+    "pl": "Strzelcy OpenLigaDB",
+    "uk": "Бомбардири OpenLigaDB",
+    "zh-cn": "OpenLigaDB 射手榜"
+  },
+  "description": {
+    "en": "Top scorers of a league or season",
+    "de": "Torschützenliste einer Liga oder Saison",
+    "ru": "Лучшие бомбардиры лиги или сезона",
+    "pt": "Maiores artilheiros de uma liga ou temporada",
+    "nl": "Topscorers van een competitie of seizoen",
+    "fr": "Meilleurs buteurs d’une ligue ou saison",
+    "it": "Migliori marcatori di un campionato o stagione",
+    "es": "Máximos goleadores de una liga o temporada",
+    "pl": "Najlepsi strzelcy ligi lub sezonu",
+    "uk": "Найкращі бомбардири ліги або сезону",
+    "zh-cn": "联赛或赛季的最佳射手"
+  },
+  "icon": "goalgetters.png",
+  "module": "goalgetters.js",
+  "settings": {
+    "type": "panel",
+    "items": {
+      "goalgetters": {
+        "type": "objectId",
+        "label": {
+          "en": "ID goalgetters",
+          "de": "ID-Goalgetter",
+          "ru": "Целеуказатели ID",
+          "pt": "ID - objectivos",
+          "nl": "ID goalgetters",
+          "fr": "ID goalgetters",
+          "it": "ID obiettivi",
+          "es": "ID goalgetters",
+          "pl": "ID goalgetters",
+          "uk": "Ідентифікувати цілеспрямованість",
+          "zh-cn": "ID goalgetters"
+        }
+      },
+      "maxCount": {
+        "type": "number",
+        "label": {
+          "en": "Maximum number",
+          "de": "Maximale Anzahl",
+          "ru": "Максимальное количество",
+          "pt": "Número máximo",
+          "nl": "Maximaal aantal",
+          "fr": "Nombre maximum",
+          "it": "Numero massimo",
+          "es": "Número máximo",
+          "pl": "Maksymalna liczba",
+          "uk": "Максимальна кількість",
+          "zh-cn": "Maximum number"
+        },
+        "min": 1,
+        "max": 10000
+      },
+      "sort": {
+        "type": "select",
+        "label": {
+          "en": "Sorted",
+          "de": "Sortiert",
+          "ru": "Сортировка",
+          "pt": "Selecionados",
+          "nl": "Gesorteerd",
+          "fr": "Trié",
+          "it": "Ordinato",
+          "es": "Clasificado",
+          "pl": "Posortowane",
+          "uk": "Відсортовано",
+          "zh-cn": "Sorted"
+        },
+        "default": "goal",
+        "options": [
+          {
+            "value": "goal",
+            "label": {
+              "en": "Goals",
+              "de": "Tore",
+              "ru": "Мячи",
+              "pt": "Gols",
+              "nl": "Doelpunten",
+              "fr": "Buts",
+              "it": "Gol",
+              "es": "Goles",
+              "pl": "Bramki",
+              "uk": "Голи",
+              "zh-cn": "进球"
+            }
+          },
+          {
+            "value": "name",
+            "label": {
+              "en": "Player",
+              "de": "Name",
+              "ru": "Игрок",
+              "pt": "Jogador",
+              "nl": "Speler",
+              "fr": "Joueur",
+              "it": "Giocatore",
+              "es": "Jugador",
+              "pl": "Zawodnik",
+              "uk": "Гравець",
+              "zh-cn": "球员"
+            }
+          }
+        ]
+      },
+      "showOnlyHighlight": {
+        "type": "checkbox",
+        "label": {
+          "en": "Show highlights only",
+          "de": "Nur Highlights anzeigen",
+          "ru": "Показать только основные моменты",
+          "pt": "Mostrar apenas os destaques",
+          "nl": "Alleen hoogtepunten weergeven",
+          "fr": "Afficher uniquement les points forts",
+          "it": "Mostra solo i punti salienti",
+          "es": "Mostrar sólo lo más destacado",
+          "pl": "Pokaż tylko najważniejsze wydarzenia",
+          "uk": "Показати тільки основні моменти",
+          "zh-cn": "Show highlights only"
+        },
+        "default": false
+      },
+      "highlight": {
+        "type": "text",
+        "label": {
+          "en": "Highlight",
+          "de": "Highlight",
+          "ru": "Выделите",
+          "pt": "Destaque",
+          "nl": "Markeer",
+          "fr": "Mise en évidence",
+          "it": "In evidenza",
+          "es": "Destaque",
+          "pl": "Podświetlenie",
+          "uk": "Підкреслити",
+          "zh-cn": "Highlight"
+        },
+        "default": ""
+      }
+    }
+  }
+}

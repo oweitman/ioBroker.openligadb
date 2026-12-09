@@ -254,6 +254,24 @@
           "height": 590,
           "noResize": false
         }
+      },
+      {
+        "manifest": "webcomponents/goalgetters.json",
+        "tag": "iob-openligadb-goalgetters",
+        "name": {
+          "en": "OpenLigaDB goalgetters",
+          "de": "OpenLigaDB Torschützen",
+          "ru": "Бомбардиры OpenLigaDB",
+          "pt": "Artilheiros OpenLigaDB",
+          "nl": "OpenLigaDB topscorers",
+          "fr": "Buteurs OpenLigaDB",
+          "it": "Marcatori OpenLigaDB",
+          "es": "Goleadores OpenLigaDB",
+          "pl": "Strzelcy OpenLigaDB",
+          "uk": "Бомбардири OpenLigaDB",
+          "zh-cn": "OpenLigaDB 射手榜"
+        },
+        "icon": "goalgetters.png"
       }
     ]
   },
