@@ -65,7 +65,7 @@
     "test": "npm run test:js && npm run test:integration && npm run test:package",
     "coverage": "nyc npm run test:js && nyc report --reporter=html",
     "check": "tsc --noEmit -p tsconfig.check.json",
-    "check:webcomponents": "tsc -p src-webcomponents/jsconfig.json --noEmit",
+    "check:webcomponents": "tsc -p src-webcomponents/tsconfig.json --noEmit",
     "lint": "eslint -c eslint.config.mjs .",
     "npm": "npm i && cd widgets && npm i",
     "build": "cd widgets/openligadb && npm run build && cd ../.. && npm run build:webcomponents",
