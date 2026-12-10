@@ -520,8 +520,7 @@ sendTo(
   Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
-
-### **WORK IN PROGRESS**
+### 2.0.0 (2026-12-10)
 
 - add webcomponents for aura
 
@@ -626,12 +625,6 @@ sendTo(
 
 - fix double qoutes
 - remove files from eslint check
-
-### 1.4.1 (2024-06-01)
-
-- update package and io-broker files
-- fix problems with vis2
-- remove vis as a
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

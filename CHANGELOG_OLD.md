@@ -2,6 +2,13 @@
 
 This file contains older changes of ioBroker.poolcontrol.  
 Recent changes can be found in the README.md.
+## 1.4.1 (2024-06-01)
+
+- update package and io-broker files
+- fix problems with vis2
+- remove vis as a
+
+
 ## 1.2.4
 
 - fix problems reported by adapter-checker

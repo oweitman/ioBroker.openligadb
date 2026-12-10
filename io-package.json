@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "openligadb",
-    "version": "1.9.5",
+    "version": "2.0.0",
     "news": {
+      "2.0.0": {
+        "en": "add webcomponents for aura",
+        "de": "Webparts für Aura hinzufügen",
+        "ru": "добавить веб-компоненты для aura",
+        "pt": "adicione webcomponents à aura",
+        "nl": "webcomponenten voor aura toevoegen",
+        "fr": "ajouter des composants Web à Aura",
+        "it": "aggiungi componenti web per aura",
+        "es": "añadir componentes web a aura",
+        "pl": "dodaj komponenty internetowe dla aury",
+        "uk": "додати веб-компоненти для аури",
+        "zh-cn": "为 aura 添加 Web 组件"
+      },
       "1.9.5": {
         "en": "remove 27.x from test matrix\nadd old changelog\nupdate worklfow\nremove word.js\nimprove error handling in requests\nupdate packages",
         "de": "27.x aus Testmatrix entfernen\nAltes Changelog hinzufügen\nWorkflow updaten\nlösche word.js\nFehlerbehandlung bei Anfragen verbessern\nPakete updaten",
@@ -80,19 +93,6 @@
         "pl": "przenieść dokumentację widget z pliku html do readme\ndostosować i udowodnić responsywny projekt dla jsonconfig\nimplementuj indywidualne ustawienia kolorów dla highlite i filtrów dla każdego widget",
         "uk": "перемістити документацію віджетів з html-файлу для читанняme\nналаштування та довести чуйний дизайн для jsonconfig\nреалізовувати індивідуальні параметри кольору для високоліття та фільтрів для кожного віджету",
         "zh-cn": "从 html 文件移动部件文档到 readme\n调整并证明 jsonconfig 的响应性设计\n执行每个部件的高升和过滤器的单个颜色设置"
-      },
-      "1.7.0": {
-        "en": "fix quotes",
-        "de": "fixe zitate",
-        "ru": "исправить цитаты",
-        "pt": "corrigir citações",
-        "nl": "fix citaten",
-        "fr": "corriger les citations",
-        "it": "corretti i preventivi",
-        "es": "corrido citas",
-        "pl": "fix cudzysłówka",
-        "uk": "фіксувати котирування",
-        "zh-cn": "修补引用"
       }
     },
     "titleLang": {
